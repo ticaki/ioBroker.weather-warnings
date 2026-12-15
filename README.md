@@ -214,6 +214,9 @@ Hazard icon (`civil_protection.png`): "Danger Triangle icon by Paweł Gleń, Cre
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (ticaki) **FIXED**: connection errors are logged with the provider and server name and the actual cause instead of only "fetch failed"
+
 ### 1.0.0 (2026-11-21)
 - (ticaki) **BREAKING**: requires admin 8.1.0 or newer
 - (ticaki) **NEW**: NINA, the official German warning app (BBK), is available as a new provider: civil protection warnings (MoWaS), KATWARN, BIWAPP and police, optionally DWD and flood warnings. The location is taken from coordinates, prefilled from the system settings

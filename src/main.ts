@@ -936,47 +936,69 @@ class WeatherWarnings extends utils.Adapter {
         }
     }
 
-    handleFetchError(error: any): void {
-        if (error.name === 'AbortError') {
+    /**
+     * Logs a fetch error as a readable warning.
+     *
+     * @param error the error thrown by fetch()
+     * @param source optional name of the requesting service, e.g. 'dwdService'
+     * @param url optional requested url - only the host is logged
+     */
+    handleFetchError(error: any, source?: string, url?: string): void {
+        if (error && error.name === 'AbortError') {
             return;
         }
+        let host = '';
+        if (url) {
+            try {
+                host = new URL(url).host;
+            } catch {
+                host = '';
+            }
+        }
+        const prefix = source || host ? `${[source, host ? `(${host})` : ''].filter(Boolean).join(' ')}: ` : '';
 
         if (error instanceof Error) {
+            const cause: any = error.cause;
             const causeCode: string | undefined =
-                error.cause &&
-                typeof error.cause === 'object' &&
-                'code' in error.cause &&
-                typeof (error.cause as any).code === 'string'
-                    ? (error.cause as any).code
-                    : undefined;
+                cause && typeof cause === 'object' && typeof cause.code === 'string' ? cause.code : undefined;
 
             // Readable messages for common network errors
             const networkMessages: Record<string, string> = {
                 ENOTFOUND: 'Host not found (DNS lookup failed)',
+                EAI_AGAIN: 'Temporary DNS lookup failure',
                 ECONNREFUSED: 'Connection refused',
                 ECONNRESET: 'Connection reset by remote host',
                 ETIMEDOUT: 'Connection timed out',
                 ENETUNREACH: 'Network unreachable',
+                EHOSTUNREACH: 'Host unreachable',
                 ENOTCONN: 'Not connected to network',
+                UND_ERR_SOCKET: 'Connection closed by remote host',
+                UND_ERR_CONNECT_TIMEOUT: 'Connection timed out',
+                UND_ERR_HEADERS_TIMEOUT: 'Timeout waiting for response headers',
+                UND_ERR_BODY_TIMEOUT: 'Timeout while receiving response body',
             };
 
             if (causeCode && networkMessages[causeCode]) {
-                this.log.warn(`Network error: ${networkMessages[causeCode]} (${causeCode})`);
+                this.log.warn(`${prefix}Network error: ${networkMessages[causeCode]} (${causeCode})`);
                 return;
             }
 
             // HTTP errors (e.g. "HTTP 503: Service Unavailable")
             if (error.message.startsWith('HTTP ')) {
-                this.log.warn(`Server returned ${error.message}`);
+                this.log.warn(`${prefix}Server returned ${error.message}`);
                 return;
             }
 
-            // Other errors
+            // Other errors - always append the cause so unknown codes are visible
             const parts = [`Error: ${error.message}`];
             if (error.name && error.name !== 'Error' && error.name !== 'TypeError') {
                 parts.unshift(`Error Name: ${error.name}`);
             }
-            this.log.warn(parts.join(' | '));
+            const causeText = this.describeErrorCause(cause);
+            if (causeText) {
+                parts.push(`Cause: ${causeText}`);
+            }
+            this.log.warn(`${prefix}${parts.join(' | ')}`);
         } else if (typeof error === 'object' && error !== null) {
             const parts: string[] = [];
             if (error.status) {
@@ -991,11 +1013,45 @@ class WeatherWarnings extends utils.Adapter {
             if (!parts.length) {
                 parts.push(`Error: ${JSON.stringify(error)}`);
             }
-            this.log.warn(parts.join(', '));
+            this.log.warn(`${prefix}${parts.join(', ')}`);
         } else {
-            this.log.warn(`Error: ${String(error)}`);
+            this.log.warn(`${prefix}Error: ${String(error)}`);
         }
     }
+
+    /**
+     * Formats the cause of a fetch error, including the single errors of an AggregateError.
+     *
+     * @param cause error.cause
+     * @param depth recursion guard
+     * @returns readable text or '' if there is no cause
+     */
+    private describeErrorCause(cause: any, depth = 0): string {
+        if (cause === undefined || cause === null || depth > 2) {
+            return '';
+        }
+        if (typeof cause !== 'object') {
+            return String(cause);
+        }
+        const head = [cause.code, cause.message].filter(v => typeof v === 'string' && v).join(' ');
+        let text = head || (typeof cause.name === 'string' ? cause.name : '');
+        if (Array.isArray(cause.errors) && cause.errors.length) {
+            const inner = cause.errors
+                .map((e: any) => this.describeErrorCause(e, depth + 1))
+                .filter(Boolean)
+                .join('; ');
+            if (inner) {
+                text = text ? `${text} [${inner}]` : inner;
+            }
+        } else if (cause.cause) {
+            const inner = this.describeErrorCause(cause.cause, depth + 1);
+            if (inner) {
+                text = text ? `${text} <- ${inner}` : inner;
+            }
+        }
+        return text;
+    }
+
     async fetch(url: string, init?: RequestInit, timeout = 30_000): Promise<unknown> {
         const controller = new AbortController();
 

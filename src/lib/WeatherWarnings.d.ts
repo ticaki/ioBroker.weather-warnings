@@ -14,5 +14,5 @@ export declare class WeatherWarnings extends utils.Adapter {
     library: Library;
     providerController: ProviderController | null;
     fetch(url: string, init?: RequestInit, timeout?: number): Promise<unknown>;
-    handleFetchError(error: any): void;
+    handleFetchError(error: any, source?: string, url?: string): void;
 }
