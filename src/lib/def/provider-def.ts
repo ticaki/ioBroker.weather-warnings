@@ -331,7 +331,11 @@ export type dataImportNinaTypeProperties = {
 };
 
 export type DataImportType =
-    nullType | dataImportDwdType | dataImportZamgType | dataImportUWZType | dataImportNinaDashboardType;
+    | nullType
+    | dataImportDwdType
+    | dataImportZamgType
+    | dataImportUWZType
+    | dataImportNinaDashboardType;
 
 /*const dataImport: DataImportType = {
     dwdService: {

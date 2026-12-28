@@ -364,7 +364,6 @@ class NotificationClass extends library.BaseClass {
    * ]);
    */
   async sendNotifications(messages) {
-    var _a, _b;
     if (!Array.isArray(messages) || messages.length == 0) {
       this.log.debug(`no messages`);
       return false;
@@ -497,7 +496,7 @@ class NotificationClass extends library.BaseClass {
         break;
       case "nspanel":
         {
-          const target = (_a = this.options.target) != null ? _a : "popup";
+          const target = this.options.target ?? "popup";
           const commands = [];
           if (target === "popup" || target === "both") {
             commands.push("setPopupNotification");
@@ -545,7 +544,7 @@ class NotificationClass extends library.BaseClass {
               buttonRight: "Ok",
               type: isRemove ? "information" : "acknowledge",
               // popup only, ignored by the headline
-              alwaysOn: (_b = this.options.alwaysOn) != null ? _b : true
+              alwaysOn: this.options.alwaysOn ?? true
             };
             if (isRemove) {
               opt.colorHeadline = { r: 0, g: 255, b: 0 };
