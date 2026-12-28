@@ -166,6 +166,7 @@
     "genericStateObjects.messageStates._channel": "Outgoing formated messages",
     "genericStateObjects.messageStates.message": "Outgoing formated message",
     "genericStateObjects.messageStates.messageJson": "All active warnings in a array.",
+    "genericStateObjects.providerFolder": "Warning providers",
     "genericStateObjects.state": "No definition",
     "genericStateObjects.warningDevice": "Warnings from Server.",
     "genericStateObjects.warnings_json": "Last received data as json.",

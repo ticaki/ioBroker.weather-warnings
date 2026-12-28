@@ -166,6 +166,7 @@
     "genericStateObjects.messageStates._channel": "Uitgaande geformatteerde berichten",
     "genericStateObjects.messageStates.message": "Uitgaand opgemaakt bericht",
     "genericStateObjects.messageStates.messageJson": "Alle actieve waarschuwingen in een array.",
+    "genericStateObjects.providerFolder": "Aanbieders van waarschuwingen",
     "genericStateObjects.state": "Geen definitie",
     "genericStateObjects.warningDevice": "Waarschuwingen van server.",
     "genericStateObjects.warnings_json": "Laatst ontvangen gegevens als json.",
