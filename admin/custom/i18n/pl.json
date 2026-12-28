@@ -166,6 +166,7 @@
     "genericStateObjects.messageStates._channel": "Wychodzące wiadomości w formacie",
     "genericStateObjects.messageStates.message": "Wiadomość wychodząca w formacie",
     "genericStateObjects.messageStates.messageJson": "Wszystkie aktywne ostrzeżenia w tablicy.",
+    "genericStateObjects.providerFolder": "Dostawcy ostrzeżeń",
     "genericStateObjects.state": "Brak definicji",
     "genericStateObjects.warningDevice": "Ostrzeżenia z serwera.",
     "genericStateObjects.warnings_json": "Ostatnio otrzymane dane jako json.",
