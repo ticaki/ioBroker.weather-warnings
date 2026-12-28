@@ -1,0 +1,8 @@
+{
+    "notificationServices": "通知服务",
+    "noNotificationServiceEnabled": "尚未启用任何通知服务。请先在基本设置中启用一项服务，然后在此处进行配置。",
+    "NINA": "NINA",
+    "genericWarntyp.13.name": "洪水",
+    "genericWarntyp.14.name": "危险情况",
+    "ninaUntilRevoked": "直至另行通知"
+}

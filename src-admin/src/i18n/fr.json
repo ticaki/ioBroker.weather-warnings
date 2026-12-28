@@ -1,0 +1,8 @@
+{
+    "notificationServices": "Services de notification",
+    "noNotificationServiceEnabled": "Aucun service de notification n'est encore activé. Activez d'abord un service dans les paramètres de base, puis configurez-le ici.",
+    "NINA": "NINA",
+    "genericWarntyp.13.name": "inondation",
+    "genericWarntyp.14.name": "situation de danger",
+    "ninaUntilRevoked": "jusqu'à nouvel ordre"
+}

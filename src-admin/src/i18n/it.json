@@ -1,0 +1,8 @@
+{
+    "notificationServices": "Servizi di notifica",
+    "noNotificationServiceEnabled": "Non è ancora attivo alcun servizio di notifica. Attiva prima un servizio nelle impostazioni di base, poi configuralo qui.",
+    "NINA": "NINA",
+    "genericWarntyp.13.name": "alluvione",
+    "genericWarntyp.14.name": "situazione di pericolo",
+    "ninaUntilRevoked": "fino a nuovo avviso"
+}
