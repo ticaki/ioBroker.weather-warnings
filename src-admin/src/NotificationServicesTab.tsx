@@ -92,7 +92,7 @@ class NotificationServicesTab extends ConfigGeneric<ConfigGenericProps, Notifica
      *
      * @param flat
      */
-    private buildModel(flat: Record<string, any>): NotificationServicesConfig {
+    private static buildModel(flat: Record<string, any>): NotificationServicesConfig {
         const model: NotificationServicesConfig = {};
         for (const service of SERVICE_TYPES) {
             model[service] = flatEntryToModel(service, flat);
@@ -105,7 +105,7 @@ class NotificationServicesTab extends ConfigGeneric<ConfigGenericProps, Notifica
             return;
         }
         this.workingData = newData;
-        void this.onChange('notificationServices', this.buildModel(newData));
+        void this.onChange('notificationServices', NotificationServicesTab.buildModel(newData));
     };
 
     render(): React.JSX.Element {
