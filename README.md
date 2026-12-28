@@ -215,6 +215,7 @@ Hazard icon (`civil_protection.png`): "Danger Triangle icon by Paweł Gleń, Cre
 	### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+- (ticaki) **FIXED**: connection errors are logged with the provider and server name and the actual cause instead of only "fetch failed"
 - (ticaki) **FIXED**: the objects `info`, `provider` and `warning` above the states are created, so the admin no longer reports missing parent objects [#353](https://github.com/ticaki/ioBroker.weather-warnings/issues/353)
 
 ### 1.0.0 (2026-11-21)

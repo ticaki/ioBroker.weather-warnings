@@ -336,7 +336,7 @@ class BaseProvider extends import_library.BaseClass {
       );
       return result;
     } catch (error) {
-      this.adapter.handleFetchError(error);
+      this.adapter.handleFetchError(error, this.service || void 0, this.url);
     }
     await this.setConnected(false);
     return null;
@@ -610,14 +610,13 @@ class UWZProvider extends BaseProvider {
    * @returns The warncell for the given warncellId, or an empty string if no valid warncell could be found.
    */
   static async getWarncell(warncellId, service, that) {
+    const url = UWZProvider.getUrl(
+      definitionen.PROVIDER_OPTIONS.uwzService.warncellUrl,
+      [warncellId[0], warncellId[1]],
+      service
+    );
     try {
-      const result = await that.fetch(
-        UWZProvider.getUrl(
-          definitionen.PROVIDER_OPTIONS.uwzService.warncellUrl,
-          [warncellId[0], warncellId[1]],
-          service
-        )
-      );
+      const result = await that.fetch(url);
       if (result) {
         if (result && result[0]) {
           return result[0].AREA_ID;
@@ -625,7 +624,7 @@ class UWZProvider extends BaseProvider {
       }
       that.log.error(`No valid warncell found for ${JSON.stringify(warncellId)}`);
     } catch (error) {
-      that.handleFetchError(error);
+      that.handleFetchError(error, "uwzService warncell", url);
     }
     return "";
   }
@@ -727,14 +726,13 @@ class NINAProvider extends BaseProvider {
    * @returns ARS and district name or null
    */
   static async getArsFromCoordinates(coordinates, that) {
+    const url = BaseProvider.getUrl(
+      definitionen.PROVIDER_OPTIONS.ninaService.districtUrl,
+      [String(Number(coordinates[0])), String(Number(coordinates[1]))],
+      "ninaService"
+    );
     try {
-      const result = await that.fetch(
-        BaseProvider.getUrl(
-          definitionen.PROVIDER_OPTIONS.ninaService.districtUrl,
-          [String(Number(coordinates[0])), String(Number(coordinates[1]))],
-          "ninaService"
-        )
-      );
+      const result = await that.fetch(url);
       const p = result?.features?.[0]?.properties;
       if (p && p.WARNCELLID) {
         const ars = NINAProvider.toDistrictArs(String(p.WARNCELLID).slice(1, 6));
@@ -744,7 +742,7 @@ class NINAProvider extends BaseProvider {
       }
       that.log.error(`NINA: no district found for coordinates ${coordinates.join("/")}`);
     } catch (error) {
-      that.handleFetchError(error);
+      that.handleFetchError(error, "ninaService district", url);
     }
     return null;
   }

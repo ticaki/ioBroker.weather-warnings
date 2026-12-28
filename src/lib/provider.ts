@@ -348,7 +348,7 @@ export class BaseProvider extends BaseClass {
             );
             return result as any;
         } catch (error) {
-            this.adapter.handleFetchError(error);
+            this.adapter.handleFetchError(error, this.service || undefined, this.url);
         }
         await this.setConnected(false);
         return null;
@@ -674,14 +674,13 @@ export class UWZProvider extends BaseProvider {
         service: providerDef.providerServices,
         that: WeatherWarnings,
     ): Promise<string> {
+        const url = UWZProvider.getUrl(
+            definitionen.PROVIDER_OPTIONS.uwzService.warncellUrl,
+            [warncellId[0], warncellId[1]],
+            service,
+        );
         try {
-            const result = (await that.fetch(
-                UWZProvider.getUrl(
-                    definitionen.PROVIDER_OPTIONS.uwzService.warncellUrl,
-                    [warncellId[0], warncellId[1]],
-                    service,
-                ),
-            )) as any;
+            const result = (await that.fetch(url)) as any;
             if (result) {
                 if (result && result[0]) {
                     return result[0].AREA_ID;
@@ -689,7 +688,7 @@ export class UWZProvider extends BaseProvider {
             }
             that.log.error(`No valid warncell found for ${JSON.stringify(warncellId)}`);
         } catch (error: any) {
-            that.handleFetchError(error);
+            that.handleFetchError(error, 'uwzService warncell', url);
         }
         return '';
     }
@@ -814,14 +813,15 @@ export class NINAProvider extends BaseProvider {
         coordinates: [string, string],
         that: WeatherWarnings,
     ): Promise<{ ars: string; name: string } | null> {
+        const url = BaseProvider.getUrl(
+            definitionen.PROVIDER_OPTIONS.ninaService.districtUrl,
+            [String(Number(coordinates[0])), String(Number(coordinates[1]))],
+            'ninaService',
+        );
         try {
-            const result = (await that.fetch(
-                BaseProvider.getUrl(
-                    definitionen.PROVIDER_OPTIONS.ninaService.districtUrl,
-                    [String(Number(coordinates[0])), String(Number(coordinates[1]))],
-                    'ninaService',
-                ),
-            )) as { features?: Array<{ properties?: { WARNCELLID?: number; NAME?: string } }> } | undefined;
+            const result = (await that.fetch(url)) as
+                | { features?: Array<{ properties?: { WARNCELLID?: number; NAME?: string } }> }
+                | undefined;
             const p = result?.features?.[0]?.properties;
             if (p && p.WARNCELLID) {
                 const ars = NINAProvider.toDistrictArs(String(p.WARNCELLID).slice(1, 6));
@@ -831,7 +831,7 @@ export class NINAProvider extends BaseProvider {
             }
             that.log.error(`NINA: no district found for coordinates ${coordinates.join('/')}`);
         } catch (error) {
-            that.handleFetchError(error);
+            that.handleFetchError(error, 'ninaService district', url);
         }
         return null;
     }
