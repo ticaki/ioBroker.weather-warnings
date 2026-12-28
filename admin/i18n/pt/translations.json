@@ -166,6 +166,7 @@
     "genericStateObjects.messageStates._channel": "Mensagens formatadas de saída",
     "genericStateObjects.messageStates.message": "Mensagem formatada de saída",
     "genericStateObjects.messageStates.messageJson": "Todos os avisos ativos em uma matriz.",
+    "genericStateObjects.providerFolder": "Fornecedores de avisos",
     "genericStateObjects.state": "Sem definição",
     "genericStateObjects.warningDevice": "Avisos do servidor.",
     "genericStateObjects.warnings_json": "Últimos dados recebidos como json.",

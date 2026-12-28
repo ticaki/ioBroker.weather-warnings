@@ -6,7 +6,7 @@
 // `module.exports = …` triggers a "commonjs-variable-in-esm" warning. This file
 // mirrors the public surface of the `WeatherWarnings` class that the lib modules
 // actually touch; everything else is inherited from utils.Adapter.
-import * as utils from '@iobroker/adapter-core';
+import type * as utils from '@iobroker/adapter-core';
 import type { Library } from './library';
 import type { ProviderController } from './provider';
 

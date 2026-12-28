@@ -166,6 +166,7 @@
     "genericStateObjects.messageStates._channel": "传出格式化消息",
     "genericStateObjects.messageStates.message": "传出格式化消息",
     "genericStateObjects.messageStates.messageJson": "数组中的所有活动警告。",
+    "genericStateObjects.providerFolder": "警告提供商",
     "genericStateObjects.state": "无定义",
     "genericStateObjects.warningDevice": "来自服务器的警告。",
     "genericStateObjects.warnings_json": "最后收到的数据为 json。",

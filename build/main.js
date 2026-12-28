@@ -57,7 +57,6 @@ class WeatherWarnings extends utils.Adapter {
    * Is called when databases are connected and adapter received configuration.
    */
   async onReady() {
-    var _a, _b;
     if (!this.providerController) {
       throw new Error("Provider controller doesnt exists.");
     }
@@ -204,7 +203,7 @@ class WeatherWarnings extends utils.Adapter {
           this.log.info("Update configuration. Reason: alexa2_sounds");
           obj.native.alexa2_sounds = sounds;
         }
-        const modelExtras = (_b = (_a = obj.native.notificationServices) == null ? void 0 : _a.alexa2) == null ? void 0 : _b.extras;
+        const modelExtras = obj.native.notificationServices?.alexa2?.extras;
         if (modelExtras && Array.isArray(modelExtras.sounds)) {
           const modelSounds = modelExtras.sounds;
           let modelChange = false;
@@ -250,7 +249,6 @@ class WeatherWarnings extends utils.Adapter {
     }
     this.config.numOfRawWarnings = typeof this.config.numOfRawWarnings == "number" && this.config.numOfRawWarnings > 0 ? this.config.numOfRawWarnings : 5;
     this.startDelay = this.setTimeout(async () => {
-      var _a2, _b2, _c, _d, _e;
       if (!this.providerController) {
         return;
       }
@@ -260,7 +258,7 @@ class WeatherWarnings extends utils.Adapter {
       await this.providerController.init();
       this.log.info(`Refresh Interval: ${this.providerController.refreshTime / 6e4} minutes`);
       {
-        const existing = (_a2 = this.config.notificationServices) != null ? _a2 : {};
+        const existing = this.config.notificationServices ?? {};
         const merged = { ...existing };
         let migrated = false;
         for (const service of import_notificationServicesModel.SERVICE_TYPES) {
@@ -386,9 +384,9 @@ class WeatherWarnings extends utils.Adapter {
           }
         }
       }
-      const ninaTempTable = JSON.stringify((_b2 = this.config.ninawarncellTable) != null ? _b2 : []);
+      const ninaTempTable = JSON.stringify(this.config.ninawarncellTable ?? []);
       const ninaDistricts = /* @__PURE__ */ new Set();
-      for (const id of (_c = this.config.ninawarncellTable) != null ? _c : []) {
+      for (const id of this.config.ninawarncellTable ?? []) {
         if (!this.config.ninaEnabled || !id || typeof id.ninaSelectId !== "string" || !id.ninaSelectId) {
           continue;
         }
@@ -416,7 +414,7 @@ class WeatherWarnings extends utils.Adapter {
         this.log.info(`NINA ${id.realArs} activated. Retrieve data.`);
         this.providerController.createProviderIfNotExist({
           filter: {
-            type: (_d = this.config.ninaTypeFilter) != null ? _d : [],
+            type: this.config.ninaTypeFilter ?? [],
             level: this.config.ninaLevelFilter,
             hours: this.config.ninaHourFilter
           },
@@ -429,7 +427,7 @@ class WeatherWarnings extends utils.Adapter {
         });
       }
       const uwzChanged = JSON.stringify(tempTable) != JSON.stringify(this.config.uwzwarncellTable);
-      const ninaChanged = ninaTempTable != JSON.stringify((_e = this.config.ninawarncellTable) != null ? _e : []);
+      const ninaChanged = ninaTempTable != JSON.stringify(this.config.ninawarncellTable ?? []);
       if (uwzChanged || ninaChanged) {
         const obj2 = await this.getForeignObjectAsync(`system.adapter.${this.name}.${this.instance}`);
         if (obj2) {
@@ -955,7 +953,6 @@ class WeatherWarnings extends utils.Adapter {
     return text;
   }
   async fetch(url, init, timeout = 3e4) {
-    var _a;
     const controller = new AbortController();
     const timeoutId = this.setTimeout(() => {
       try {
@@ -968,7 +965,7 @@ class WeatherWarnings extends utils.Adapter {
     try {
       const response = await fetch(url, {
         ...init,
-        method: (_a = init == null ? void 0 : init.method) != null ? _a : "GET",
+        method: init?.method ?? "GET",
         signal: controller.signal
       });
       if (response.status === 200) {

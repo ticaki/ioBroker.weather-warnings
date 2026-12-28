@@ -310,6 +310,11 @@ class BaseProvider extends import_library.BaseClass {
       }
       await this.setConnected(true);
       await this.library.writedp(
+        `${this.name}.warning`,
+        void 0,
+        definitionen.genericStateObjects.warningDevice
+      );
+      await this.library.writedp(
         `${this.name}.warning.warning_json`,
         JSON.stringify(result),
         definitionen.genericStateObjects.warnings_json
@@ -709,7 +714,7 @@ class NINAProvider extends BaseProvider {
    * @returns the district ARS or '' if the input has less than 5 digits
    */
   static toDistrictArs(ars) {
-    const digits = String(ars != null ? ars : "").replace(/\D/g, "");
+    const digits = String(ars ?? "").replace(/\D/g, "");
     return digits.length >= 5 ? digits.slice(0, 5).padEnd(12, "0") : "";
   }
   /**
@@ -721,7 +726,6 @@ class NINAProvider extends BaseProvider {
    * @returns ARS and district name or null
    */
   static async getArsFromCoordinates(coordinates, that) {
-    var _a, _b, _c;
     const url = BaseProvider.getUrl(
       definitionen.PROVIDER_OPTIONS.ninaService.districtUrl,
       [String(Number(coordinates[0])), String(Number(coordinates[1]))],
@@ -729,11 +733,11 @@ class NINAProvider extends BaseProvider {
     );
     try {
       const result = await that.fetch(url);
-      const p = (_b = (_a = result == null ? void 0 : result.features) == null ? void 0 : _a[0]) == null ? void 0 : _b.properties;
+      const p = result?.features?.[0]?.properties;
       if (p && p.WARNCELLID) {
         const ars = NINAProvider.toDistrictArs(String(p.WARNCELLID).slice(1, 6));
         if (ars) {
-          return { ars, name: (_c = p.NAME) != null ? _c : "" };
+          return { ars, name: p.NAME ?? "" };
         }
       }
       that.log.error(`NINA: no district found for coordinates ${coordinates.join("/")}`);
@@ -753,10 +757,7 @@ class NINAProvider extends BaseProvider {
       return "";
     }
     const codePoint = (n, raw) => Number.isFinite(n) && n >= 0 && n <= 1114111 ? String.fromCodePoint(n) : raw;
-    return String(text).replace(/<!--[\s\S]*?-->/g, "").replace(/<br\s*\/?>/gi, "\n").replace(/<\/p>/gi, "\n").replace(/<\/?[a-zA-Z][^<>]*>/g, "").replace(/&#(\d+);/g, (m, n) => codePoint(Number(n), m)).replace(/&#x([0-9a-f]+);/gi, (m, n) => codePoint(parseInt(n, 16), m)).replace(/&([a-zA-Z]+);/g, (m, name) => {
-      var _a;
-      return (_a = NINAProvider.namedEntities[name]) != null ? _a : m;
-    }).replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+    return String(text).replace(/<!--[\s\S]*?-->/g, "").replace(/<br\s*\/?>/gi, "\n").replace(/<\/p>/gi, "\n").replace(/<\/?[a-zA-Z][^<>]*>/g, "").replace(/&#(\d+);/g, (m, n) => codePoint(Number(n), m)).replace(/&#x([0-9a-f]+);/gi, (m, n) => codePoint(parseInt(n, 16), m)).replace(/&([a-zA-Z]+);/g, (m, name) => NINAProvider.namedEntities[name] ?? m).replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
   }
   /** named HTML entities that occur in German CAP texts (&amp; etc. last, see cleanText) */
   static namedEntities = {
@@ -803,7 +804,7 @@ class NINAProvider extends BaseProvider {
    * @returns the id without the first `xxx.` part
    */
   static bareId(id) {
-    return String(id != null ? id : "").replace(/^(mow|dwd|dwdmap|lhp|kat|biw|pol|police)\./i, "");
+    return String(id ?? "").replace(/^(mow|dwd|dwdmap|lhp|kat|biw|pol|police)\./i, "");
   }
   /**
    * CAP severity (+ urgency) to the generic level 0-4.
@@ -812,7 +813,7 @@ class NINAProvider extends BaseProvider {
    * @returns level 1-4; `Unknown` (e.g. flood pre-warnings) becomes 1
    */
   static severityToLevel(severity) {
-    switch ((severity != null ? severity : "").toLowerCase()) {
+    switch ((severity ?? "").toLowerCase()) {
       case "extreme":
         return 4;
       case "severe":
@@ -857,10 +858,7 @@ class NINAProvider extends BaseProvider {
    * @returns true if any generic warn type lists it
    */
   static isKnownEventCode(code) {
-    return Object.values(messagesDef.genericWarntyp).some((w) => {
-      var _a;
-      return ((_a = w.ninaService) != null ? _a : []).includes(code);
-    });
+    return Object.values(messagesDef.genericWarntyp).some((w) => (w.ninaService ?? []).includes(code));
   }
   /**
    * Parses an ISO date with offset.
@@ -911,8 +909,7 @@ class NINAProvider extends BaseProvider {
    * @returns the CAP warning, null if there is none (404 for some ids) or 'failed' on a temporary error
    */
   async getDetail(item) {
-    var _a, _b;
-    const key = `${(_a = item.payload) == null ? void 0 : _a.version}-${(_b = item.payload) == null ? void 0 : _b.hash}`;
+    const key = `${item.payload?.version}-${item.payload?.hash}`;
     const cached = this.detailCache.get(item.id);
     if (cached && cached.key === key) {
       return cached.data;
@@ -944,24 +941,19 @@ class NINAProvider extends BaseProvider {
    * @returns the chosen block or undefined
    */
   pickInfo(info) {
-    var _a;
     if (!info || info.length === 0) {
       return void 0;
     }
     for (const lang of [...this.languages, "de"]) {
       const hit = info.find((i) => {
-        var _a2;
-        const l = ((_a2 = i.language) != null ? _a2 : "").toLowerCase();
+        const l = (i.language ?? "").toLowerCase();
         return l === lang || l.startsWith(`${lang}-`) && l !== "de-ls";
       });
       if (hit) {
         return hit;
       }
     }
-    return (_a = info.find((i) => {
-      var _a2;
-      return ((_a2 = i.language) != null ? _a2 : "").toLowerCase() !== "de-ls";
-    })) != null ? _a : info[0];
+    return info.find((i) => (i.language ?? "").toLowerCase() !== "de-ls") ?? info[0];
   }
   /**
    * Builds the flat NINA warning out of the dashboard entry and the detail warning.
@@ -972,69 +964,65 @@ class NINAProvider extends BaseProvider {
    * @returns the flat warning or null if it is no active warning (cancel/all clear, test)
    */
   normalize(item, detail, labels) {
-    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _A, _B, _C, _D, _E, _F, _G, _H, _I, _J, _K;
-    const data = (_b = (_a = item.payload) == null ? void 0 : _a.data) != null ? _b : {};
-    const info = this.pickInfo(NINAProvider.arr(detail == null ? void 0 : detail.info));
-    const msgType = String((_d = (_c = detail == null ? void 0 : detail.msgType) != null ? _c : data.msgType) != null ? _d : "");
-    const status = String((_e = detail == null ? void 0 : detail.status) != null ? _e : "Actual");
+    const data = item.payload?.data ?? {};
+    const info = this.pickInfo(NINAProvider.arr(detail?.info));
+    const msgType = String(detail?.msgType ?? data.msgType ?? "");
+    const status = String(detail?.status ?? "Actual");
     if (status !== "Actual") {
       return null;
     }
-    if (msgType.toLowerCase() === "cancel" || NINAProvider.arr(info == null ? void 0 : info.responseType).includes("AllClear")) {
+    if (msgType.toLowerCase() === "cancel" || NINAProvider.arr(info?.responseType).includes("AllClear")) {
       return null;
     }
-    const eventCodes = NINAProvider.arr(info == null ? void 0 : info.eventCode);
+    const eventCodes = NINAProvider.arr(info?.eventCode);
     const eventCode = String(
-      (_i = (_h = (_f = eventCodes.find((e) => (e == null ? void 0 : e.valueName) === "profile:DE-BBK-EVENTCODE")) == null ? void 0 : _f.value) != null ? _h : (_g = data.transKeys) == null ? void 0 : _g.event) != null ? _i : ""
+      eventCodes.find((e) => e?.valueName === "profile:DE-BBK-EVENTCODE")?.value ?? data.transKeys?.event ?? ""
     );
-    const source = String((_j = data.provider) != null ? _j : "").toUpperCase();
-    let type = Number((_l = (_k = /^BBK-EVC-(\d+)$/.exec(eventCode)) == null ? void 0 : _k[1]) != null ? _l : NaN);
+    const source = String(data.provider ?? "").toUpperCase();
+    let type = Number(/^BBK-EVC-(\d+)$/.exec(eventCode)?.[1] ?? NaN);
     if (isNaN(type)) {
-      const dwdType = Number((_n = (_m = eventCodes.find((e) => (e == null ? void 0 : e.valueName) === "II")) == null ? void 0 : _m.value) != null ? _n : NaN);
+      const dwdType = Number(eventCodes.find((e) => e?.valueName === "II")?.value ?? NaN);
       type = !isNaN(dwdType) ? NINAProvider.dwdTypeToEventCode(dwdType) : source === "LHP" ? 38 : 999;
     }
     if (!NINAProvider.isKnownEventCode(type)) {
       type = 999;
     }
     const lang2 = this.languages[0];
-    const headline = NINAProvider.cleanText(info == null ? void 0 : info.headline) || ((_o = item.i18nTitle) == null ? void 0 : _o[lang2]) || ((_p = item.i18nTitle) == null ? void 0 : _p.de) || NINAProvider.cleanText(data.headline);
-    const sender = (_s = (_r = info == null ? void 0 : info.senderName) != null ? _r : (_q = NINAProvider.arr(info == null ? void 0 : info.parameter).find(
-      (p) => (p == null ? void 0 : p.valueName) === "sender_langname"
-    )) == null ? void 0 : _q.value) != null ? _s : "";
-    const sent = NINAProvider.toMs((_t = detail == null ? void 0 : detail.sent) != null ? _t : item.sent);
-    const references = String((_u = detail == null ? void 0 : detail.references) != null ? _u : "").split(/\s+/).map((r) => r.split(",")[1]).filter((r) => !!r);
+    const headline = NINAProvider.cleanText(info?.headline) || item.i18nTitle?.[lang2] || item.i18nTitle?.de || NINAProvider.cleanText(data.headline);
+    const sender = info?.senderName ?? NINAProvider.arr(info?.parameter).find(
+      (p) => p?.valueName === "sender_langname"
+    )?.value ?? "";
+    const sent = NINAProvider.toMs(detail?.sent ?? item.sent);
+    const references = String(detail?.references ?? "").split(/\s+/).map((r) => r.split(",")[1]).filter((r) => !!r);
     return {
       ID: item.id,
-      VERSION: Number((_w = (_v = item.payload) == null ? void 0 : _v.version) != null ? _w : 0),
+      VERSION: Number(item.payload?.version ?? 0),
       SOURCE: source,
       MSGTYPE: msgType,
       STATUS: status,
-      SEVERITY: String((_y = (_x = info == null ? void 0 : info.severity) != null ? _x : data.severity) != null ? _y : ""),
-      URGENCY: String((_A = (_z = info == null ? void 0 : info.urgency) != null ? _z : data.urgency) != null ? _A : ""),
-      CERTAINTY: String((_B = info == null ? void 0 : info.certainty) != null ? _B : ""),
+      SEVERITY: String(info?.severity ?? data.severity ?? ""),
+      URGENCY: String(info?.urgency ?? data.urgency ?? ""),
+      CERTAINTY: String(info?.certainty ?? ""),
       EVENTCODE: eventCode,
       TYPE: type,
       // flood centres send no event code and an english CAP event ("Flood") - use the BBK name
       EVENT: String(
-        (_E = (_D = (_C = labels[eventCode]) != null ? _C : source === "LHP" ? labels["BBK-EVC-038"] : void 0) != null ? _D : info == null ? void 0 : info.event) != null ? _E : ""
+        labels[eventCode] ?? (source === "LHP" ? labels["BBK-EVC-038"] : void 0) ?? info?.event ?? ""
       ),
       HEADLINE: headline,
-      DESCRIPTION: NINAProvider.cleanText(info == null ? void 0 : info.description),
-      INSTRUCTION: NINAProvider.cleanText(info == null ? void 0 : info.instruction),
+      DESCRIPTION: NINAProvider.cleanText(info?.description),
+      INSTRUCTION: NINAProvider.cleanText(info?.instruction),
       SENDERNAME: NINAProvider.cleanText(sender),
       // the same area can be listed many times (one entry per polygon) - unique and limited
       AREADESC: NINAProvider.areaText(
-        NINAProvider.arr(info == null ? void 0 : info.area).map((a) => {
-          var _a2;
-          return String((_a2 = a == null ? void 0 : a.areaDesc) != null ? _a2 : "");
-        })
+        NINAProvider.arr(info?.area).map((a) => String(a?.areaDesc ?? ""))
       ),
-      WEB: String((_F = info == null ? void 0 : info.web) != null ? _F : ""),
-      LANGUAGE: String((_G = info == null ? void 0 : info.language) != null ? _G : ""),
+      WEB: String(info?.web ?? ""),
+      LANGUAGE: String(info?.language ?? ""),
       SENT: sent,
-      ONSET: NINAProvider.toMs((_H = info == null ? void 0 : info.onset) != null ? _H : item.onset) || NINAProvider.toMs((_I = info == null ? void 0 : info.effective) != null ? _I : item.effective) || sent,
-      EXPIRES: NINAProvider.toMs((_J = info == null ? void 0 : info.expires) != null ? _J : item.expires),
-      LEVEL: NINAProvider.severityToLevel((_K = info == null ? void 0 : info.severity) != null ? _K : data.severity),
+      ONSET: NINAProvider.toMs(info?.onset ?? item.onset) || NINAProvider.toMs(info?.effective ?? item.effective) || sent,
+      EXPIRES: NINAProvider.toMs(info?.expires ?? item.expires),
+      LEVEL: NINAProvider.severityToLevel(info?.severity ?? data.severity),
       UNTILREVOKED: this.library.getTranslation("ninaUntilRevoked"),
       REFERENCES: references.join(" ")
     };
@@ -1058,10 +1046,7 @@ class NINAProvider extends BaseProvider {
       return;
     }
     const items = result.filter(
-      (a) => {
-        var _a, _b, _c;
-        return a && typeof a.id === "string" && this.sources.includes(String((_c = (_b = (_a = a.payload) == null ? void 0 : _a.data) == null ? void 0 : _b.provider) != null ? _c : "").toUpperCase());
-      }
+      (a) => a && typeof a.id === "string" && this.sources.includes(String(a.payload?.data?.provider ?? "").toUpperCase())
     );
     this.log.debug(`Got ${result.length} warnings from server, ${items.length} from the active sources`);
     for (const id of [...this.detailCache.keys()]) {
@@ -1187,6 +1172,8 @@ class ProviderController extends import_library.BaseClass {
   async init() {
     this.pushOn = !this.adapter.config.notPushAtStart;
     this.refreshTime = this.adapter.config.refreshTime * 6e4;
+    await this.library.writedp(`info`, void 0, definitionen.genericStateObjects.info._channel);
+    await this.library.writedp(this.name, void 0, definitionen.genericStateObjects.providerFolder);
     const typeStates = [];
     for (const a in messagesDef.genericWarntyp) {
       typeStates[parseInt(a)] = this.library.getTranslation(

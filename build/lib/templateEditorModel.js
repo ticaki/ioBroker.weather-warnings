@@ -104,8 +104,7 @@ function groupTokens(tokens) {
   return groups;
 }
 function validateTemplateKey(table, index) {
-  var _a, _b;
-  const key = ((_b = (_a = table[index]) == null ? void 0 : _a.templateKey) != null ? _b : "").trim();
+  const key = (table[index]?.templateKey ?? "").trim();
   if (!key) {
     return "tpl_key_empty";
   }
@@ -115,16 +114,14 @@ function validateTemplateKey(table, index) {
   return void 0;
 }
 function readServiceModel(data) {
-  var _a;
   const stored = data.notificationServices;
   const model = {};
   for (const service of import_notificationServicesModel.SERVICE_TYPES) {
-    model[service] = (_a = stored == null ? void 0 : stored[service]) != null ? _a : (0, import_notificationServicesModel.flatEntryToModel)(service, data);
+    model[service] = stored?.[service] ?? (0, import_notificationServicesModel.flatEntryToModel)(service, data);
   }
   return model;
 }
 function findTemplateUsages(data, key) {
-  var _a, _b;
   const usages = [];
   if (!key) {
     return usages;
@@ -136,12 +133,12 @@ function findTemplateUsages(data, key) {
       continue;
     }
     for (const slot of import_notificationServicesModel.SERVICE_CAPS[service].messages) {
-      if (((_a = entry.messages) == null ? void 0 : _a[slot]) === key) {
+      if (entry.messages?.[slot] === key) {
         usages.push({ service, slot });
       }
     }
   }
-  const table = (_b = data.templateTable) != null ? _b : [];
+  const table = data.templateTable ?? [];
   const needle = `\${${key}}`;
   for (const row of table) {
     if (row.templateKey !== key && typeof row.template === "string" && row.template.includes(needle)) {
@@ -151,12 +148,11 @@ function findTemplateUsages(data, key) {
   return usages;
 }
 function renameTemplate(data, oldKey, newKey) {
-  var _a, _b;
   const copy = JSON.parse(JSON.stringify(data));
   if (!oldKey || !newKey || oldKey === newKey) {
     return copy;
   }
-  const table = (_a = copy.templateTable) != null ? _a : [];
+  const table = copy.templateTable ?? [];
   const from = `\${${oldKey}}`;
   const to = `\${${newKey}}`;
   for (const row of table) {
@@ -175,7 +171,7 @@ function renameTemplate(data, oldKey, newKey) {
       continue;
     }
     for (const slot of import_notificationServicesModel.SERVICE_CAPS[service].messages) {
-      if (((_b = entry.messages) == null ? void 0 : _b[slot]) === oldKey) {
+      if (entry.messages?.[slot] === oldKey) {
         entry.messages[slot] = newKey;
       }
       const flatKey = `${service}_${import_notificationServicesModel.MESSAGE_SUFFIX[slot]}`;

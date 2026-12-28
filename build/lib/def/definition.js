@@ -104,6 +104,14 @@ const genericStateObjects = {
     },
     native: {}
   },
+  providerFolder: {
+    _id: "provider",
+    type: "folder",
+    common: {
+      name: "genericStateObjects.providerFolder"
+    },
+    native: {}
+  },
   warningDevice: {
     _id: "warning",
     type: "channel",

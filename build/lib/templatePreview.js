@@ -26,7 +26,6 @@ var import_test_warnings = require("./test-warnings");
 var import_templateRenderer = require("./templateRenderer");
 const MAX_PREVIEWS = 3;
 async function buildTemplatePreview(adapter, request) {
-  var _a, _b;
   const errors = [];
   const log = {
     error: (...message) => {
@@ -40,7 +39,7 @@ async function buildTemplatePreview(adapter, request) {
   const templateKey = request.templateKey || "preview";
   const template = typeof request.template === "string" ? request.template : "";
   const sources = [];
-  const providers = (_b = (_a = adapter.providerController) == null ? void 0 : _a.providers) != null ? _b : [];
+  const providers = adapter.providerController?.providers ?? [];
   for (const provider of providers) {
     for (const message of provider.messages) {
       if (sources.length >= MAX_PREVIEWS) {
