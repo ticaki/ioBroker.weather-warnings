@@ -1,0 +1,8 @@
+{
+    "notificationServices": "Служби сповіщень",
+    "noNotificationServiceEnabled": "Жодну службу сповіщень ще не ввімкнено. Спочатку ввімкніть службу в основних налаштуваннях, а потім налаштуйте її тут.",
+    "NINA": "NINA",
+    "genericWarntyp.13.name": "повінь",
+    "genericWarntyp.14.name": "небезпечна ситуація",
+    "ninaUntilRevoked": "до скасування"
+}

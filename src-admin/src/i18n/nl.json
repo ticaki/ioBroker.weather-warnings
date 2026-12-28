@@ -1,0 +1,8 @@
+{
+    "notificationServices": "Meldingsdiensten",
+    "noNotificationServiceEnabled": "Er is nog geen meldingsdienst geactiveerd. Activeer eerst een dienst in de basisinstellingen en configureer deze daarna hier.",
+    "NINA": "NINA",
+    "genericWarntyp.13.name": "overstroming",
+    "genericWarntyp.14.name": "gevaarsituatie",
+    "ninaUntilRevoked": "tot nader order"
+}

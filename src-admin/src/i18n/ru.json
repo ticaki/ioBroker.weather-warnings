@@ -1,0 +1,8 @@
+{
+    "notificationServices": "Службы уведомлений",
+    "noNotificationServiceEnabled": "Ни одна служба уведомлений пока не включена. Сначала включите службу в основных настройках, затем настройте её здесь.",
+    "NINA": "NINA",
+    "genericWarntyp.13.name": "наводнение",
+    "genericWarntyp.14.name": "опасная ситуация",
+    "ninaUntilRevoked": "до отмены"
+}

@@ -1,0 +1,8 @@
+{
+    "notificationServices": "Usługi powiadomień",
+    "noNotificationServiceEnabled": "Nie włączono jeszcze żadnej usługi powiadomień. Najpierw włącz usługę w ustawieniach podstawowych, a następnie skonfiguruj ją tutaj.",
+    "NINA": "NINA",
+    "genericWarntyp.13.name": "powódź",
+    "genericWarntyp.14.name": "zagrożenie",
+    "ninaUntilRevoked": "do odwołania"
+}
