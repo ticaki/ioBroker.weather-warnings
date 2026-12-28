@@ -89,6 +89,7 @@ export const genericStateObjects: {
     };
     state: ioBroker.StateObject;
     customString: ioBroker.StateObject;
+    providerFolder: ioBroker.FolderObject;
     warningDevice: ioBroker.ChannelObject;
     formatedKeysDevice: ioBroker.ChannelObject;
     messageStates: customChannelType & {
@@ -163,6 +164,14 @@ export const genericStateObjects: {
             role: 'text',
             read: true,
             write: false,
+        },
+        native: {},
+    },
+    providerFolder: {
+        _id: 'provider',
+        type: 'folder',
+        common: {
+            name: 'genericStateObjects.providerFolder',
         },
         native: {},
     },

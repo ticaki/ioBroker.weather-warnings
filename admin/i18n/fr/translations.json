@@ -166,6 +166,7 @@
     "genericStateObjects.messageStates._channel": "Messages formatés sortants",
     "genericStateObjects.messageStates.message": "Message formaté sortant",
     "genericStateObjects.messageStates.messageJson": "Tous les avertissements actifs dans un tableau.",
+    "genericStateObjects.providerFolder": "Fournisseurs d'alertes",
     "genericStateObjects.state": "Pas de définition",
     "genericStateObjects.warningDevice": "Avertissements du serveur.",
     "genericStateObjects.warnings_json": "Dernières données reçues au format JSON.",

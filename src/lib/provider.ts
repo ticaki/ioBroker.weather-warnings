@@ -320,6 +320,12 @@ export class BaseProvider extends BaseClass {
             }
             await this.setConnected(true);
 
+            // without a warning nothing else creates the parent of warning_json (#353)
+            await this.library.writedp(
+                `${this.name}.warning`,
+                undefined,
+                definitionen.genericStateObjects.warningDevice,
+            );
             await this.library.writedp(
                 `${this.name}.warning.warning_json`,
                 JSON.stringify(result),
@@ -1339,6 +1345,10 @@ export class ProviderController extends BaseClass {
     async init(): Promise<void> {
         this.pushOn = !this.adapter.config.notPushAtStart; // ups wrong variable name PushAtStart
         this.refreshTime = this.adapter.config.refreshTime * 60_000;
+
+        // parent objects of `info.connection` and of everything below `provider` (#353)
+        await this.library.writedp(`info`, undefined, definitionen.genericStateObjects.info._channel);
+        await this.library.writedp(this.name, undefined, definitionen.genericStateObjects.providerFolder);
 
         const typeStates: string[] = [];
         for (const a in messagesDef.genericWarntyp) {
