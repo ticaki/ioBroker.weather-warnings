@@ -116,6 +116,9 @@
 
 ### 0.2.1-alpha.0 (2023-09-25)
 * (ticaki) initial release
+## 0.11.1 (2026-06-18)
+- (ticaki) **FIXED**: spoken/written color name for DWD heat warnings (`warnlevelcolorname`) is now correct: the light violet DWD heat color (`#cc99ff`) was misclassified as "green" and is now named "violet", matching email/vis (#220)
+
 ## 0.11.0 (2026-06-02)
 - (copilot) **BREAKING**: Adapter requires node.js >= 22 now
 - (ticaki) **NEW**: added DWD warning type 86 "extreme black ice" (extremes Glatteis) (#251)
