@@ -121,7 +121,7 @@ class TemplateEditor extends ConfigGeneric<ConfigGenericProps, TemplateEditorSta
      *
      * @param key i18n key
      */
-    private t(key: string): string {
+    private static t(key: string): string {
         return I18n.t(key);
     }
 
@@ -321,11 +321,11 @@ class TemplateEditor extends ConfigGeneric<ConfigGenericProps, TemplateEditorSta
 
     // ----- rendering -------------------------------------------------------
 
-    private usageLabel(u: TemplateUsage): string {
+    private static usageLabel(u: TemplateUsage): string {
         if (u.service === 'template') {
-            return `${this.t('tpl_used_in_template')} ${u.slot}`;
+            return `${TemplateEditor.t('tpl_used_in_template')} ${u.slot}`;
         }
-        return `${SERVICE_NAMES[u.service] ?? u.service}: ${this.t(`tpl_slot_${u.slot}`)}`;
+        return `${SERVICE_NAMES[u.service] ?? u.service}: ${TemplateEditor.t(`tpl_slot_${u.slot}`)}`;
     }
 
     private renderList(): React.JSX.Element {
@@ -340,7 +340,7 @@ class TemplateEditor extends ConfigGeneric<ConfigGenericProps, TemplateEditorSta
                     <TextField
                         size="small"
                         fullWidth
-                        placeholder={this.t('tpl_search')}
+                        placeholder={TemplateEditor.t('tpl_search')}
                         value={this.state.search}
                         onChange={e => this.setState({ search: e.target.value })}
                         slotProps={{
@@ -353,7 +353,7 @@ class TemplateEditor extends ConfigGeneric<ConfigGenericProps, TemplateEditorSta
                             },
                         }}
                     />
-                    <Tooltip title={this.t('tpl_new')}>
+                    <Tooltip title={TemplateEditor.t('tpl_new')}>
                         <IconButton
                             color="primary"
                             onClick={() => this.addTemplate()}
@@ -371,7 +371,7 @@ class TemplateEditor extends ConfigGeneric<ConfigGenericProps, TemplateEditorSta
                             sx={{ px: 2, py: 1 }}
                             color="text.secondary"
                         >
-                            {this.t('tpl_empty')}
+                            {TemplateEditor.t('tpl_empty')}
                         </Typography>
                     )}
                     {table.map((row, index) => {
@@ -391,7 +391,7 @@ class TemplateEditor extends ConfigGeneric<ConfigGenericProps, TemplateEditorSta
                                 onClick={() => this.select(index)}
                             >
                                 <ListItemText
-                                    primary={row.templateKey || this.t('tpl_unnamed')}
+                                    primary={row.templateKey || TemplateEditor.t('tpl_unnamed')}
                                     secondary={(row.template || '').slice(0, 60)}
                                     slotProps={{
                                         primary: { color: error ? 'error' : undefined, noWrap: true },
@@ -432,7 +432,7 @@ class TemplateEditor extends ConfigGeneric<ConfigGenericProps, TemplateEditorSta
                 <TextField
                     size="small"
                     fullWidth
-                    placeholder={this.t('tpl_token_search')}
+                    placeholder={TemplateEditor.t('tpl_token_search')}
                     value={this.state.tokenSearch}
                     onChange={e => this.setState({ tokenSearch: e.target.value })}
                     sx={{ mb: 1 }}
@@ -447,7 +447,7 @@ class TemplateEditor extends ConfigGeneric<ConfigGenericProps, TemplateEditorSta
                                 variant="caption"
                                 color="text.secondary"
                             >
-                                {this.t(`tpl_group_${group.id}`)}
+                                {TemplateEditor.t(`tpl_group_${group.id}`)}
                             </Typography>
                             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
                                 {group.tokens.map(token => (
@@ -472,7 +472,7 @@ class TemplateEditor extends ConfigGeneric<ConfigGenericProps, TemplateEditorSta
                                 variant="caption"
                                 color="text.secondary"
                             >
-                                {this.t('tpl_group_templates')}
+                                {TemplateEditor.t('tpl_group_templates')}
                             </Typography>
                             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
                                 {templates.map(key => (
@@ -495,25 +495,25 @@ class TemplateEditor extends ConfigGeneric<ConfigGenericProps, TemplateEditorSta
 
     private renderPreview(): React.JSX.Element {
         if (!this.props.alive) {
-            return <Alert severity="info">{this.t('tpl_preview_offline')}</Alert>;
+            return <Alert severity="info">{TemplateEditor.t('tpl_preview_offline')}</Alert>;
         }
         return (
             <Box>
                 {this.state.previewLoading ? <LinearProgress sx={{ mb: 1 }} /> : <Box sx={{ height: 4, mb: 1 }} />}
-                {this.state.previewFailed && <Alert severity="warning">{this.t('tpl_preview_failed')}</Alert>}
+                {this.state.previewFailed && <Alert severity="warning">{TemplateEditor.t('tpl_preview_failed')}</Alert>}
                 {this.state.previewErrors.length > 0 && (
                     <Alert
                         severity="error"
                         sx={{ mb: 1 }}
                     >
-                        <strong>{this.t('tpl_preview_errors')}</strong>
+                        <strong>{TemplateEditor.t('tpl_preview_errors')}</strong>
                         {this.state.previewErrors.map((e, i) => (
                             <div key={i}>{e}</div>
                         ))}
                     </Alert>
                 )}
                 {!this.state.previewFailed && !this.state.previewLoading && this.state.preview.length === 0 && (
-                    <Typography color="text.secondary">{this.t('tpl_preview_none')}</Typography>
+                    <Typography color="text.secondary">{TemplateEditor.t('tpl_preview_none')}</Typography>
                 )}
                 {this.state.preview.map((p, i) => (
                     <Paper
@@ -535,7 +535,7 @@ class TemplateEditor extends ConfigGeneric<ConfigGenericProps, TemplateEditorSta
                                 <Chip
                                     size="small"
                                     color="warning"
-                                    label={this.t('tpl_preview_sample')}
+                                    label={TemplateEditor.t('tpl_preview_sample')}
                                 />
                             )}
                         </Box>
@@ -565,7 +565,7 @@ class TemplateEditor extends ConfigGeneric<ConfigGenericProps, TemplateEditorSta
                     variant="outlined"
                     sx={{ p: 2 }}
                 >
-                    <Typography color="text.secondary">{this.t('tpl_select')}</Typography>
+                    <Typography color="text.secondary">{TemplateEditor.t('tpl_select')}</Typography>
                 </Paper>
             );
         }
@@ -583,10 +583,10 @@ class TemplateEditor extends ConfigGeneric<ConfigGenericProps, TemplateEditorSta
                 <Box sx={{ display: 'flex', gap: 1, alignItems: 'flex-start' }}>
                     <TextField
                         size="small"
-                        label={this.t('tpl_key')}
+                        label={TemplateEditor.t('tpl_key')}
                         value={keyValue}
                         error={!!keyError}
-                        helperText={keyError ? this.t(keyError) : this.t('tpl_key_rename_hint')}
+                        helperText={keyError ? TemplateEditor.t(keyError) : TemplateEditor.t('tpl_key_rename_hint')}
                         onChange={e => this.setState({ draftKey: e.target.value })}
                         onBlur={() => this.commitKey()}
                         onKeyDown={e => {
@@ -596,12 +596,12 @@ class TemplateEditor extends ConfigGeneric<ConfigGenericProps, TemplateEditorSta
                         }}
                         sx={{ flex: 1 }}
                     />
-                    <Tooltip title={this.t('tpl_duplicate')}>
+                    <Tooltip title={TemplateEditor.t('tpl_duplicate')}>
                         <IconButton onClick={() => this.addTemplate({ ...row, template: this.currentText() })}>
                             <ContentCopy />
                         </IconButton>
                     </Tooltip>
-                    <Tooltip title={this.t('tpl_delete')}>
+                    <Tooltip title={TemplateEditor.t('tpl_delete')}>
                         <IconButton
                             color="error"
                             onClick={() => this.setState({ deleteDialog: true })}
@@ -617,28 +617,28 @@ class TemplateEditor extends ConfigGeneric<ConfigGenericProps, TemplateEditorSta
                         color="text.secondary"
                         sx={{ mr: 1 }}
                     >
-                        {this.t('tpl_used_by')}
+                        {TemplateEditor.t('tpl_used_by')}
                     </Typography>
                     {usages.length === 0 ? (
                         <Typography
                             variant="body2"
                             color="text.secondary"
                         >
-                            {this.t('tpl_unused')}
+                            {TemplateEditor.t('tpl_unused')}
                         </Typography>
                     ) : (
                         usages.map((u, i) => (
                             <Chip
                                 key={i}
                                 size="small"
-                                label={this.usageLabel(u)}
+                                label={TemplateEditor.usageLabel(u)}
                             />
                         ))
                     )}
                 </Box>
 
                 <TextField
-                    label={this.t('tpl_text')}
+                    label={TemplateEditor.t('tpl_text')}
                     multiline
                     minRows={4}
                     maxRows={20}
@@ -646,7 +646,7 @@ class TemplateEditor extends ConfigGeneric<ConfigGenericProps, TemplateEditorSta
                     value={this.currentText()}
                     onChange={e => this.onTextChange(e.target.value)}
                     onBlur={() => this.flushText()}
-                    helperText={this.t('tpl_text_help')}
+                    helperText={TemplateEditor.t('tpl_text_help')}
                     inputRef={this.textRef}
                     slotProps={{ htmlInput: { style: { fontFamily: 'monospace' }, spellCheck: false } }}
                 />
@@ -663,7 +663,7 @@ class TemplateEditor extends ConfigGeneric<ConfigGenericProps, TemplateEditorSta
                             variant="subtitle2"
                             sx={{ mb: 1 }}
                         >
-                            {this.t('tpl_insert_token')}
+                            {TemplateEditor.t('tpl_insert_token')}
                         </Typography>
                         {this.renderTokens()}
                         <Typography
@@ -672,7 +672,7 @@ class TemplateEditor extends ConfigGeneric<ConfigGenericProps, TemplateEditorSta
                             component="div"
                             sx={{ mt: 1, whiteSpace: 'pre-line' }}
                         >
-                            {this.t('tpl_syntax_help')}
+                            {TemplateEditor.t('tpl_syntax_help')}
                         </Typography>
                     </Box>
                     <Box>
@@ -681,7 +681,7 @@ class TemplateEditor extends ConfigGeneric<ConfigGenericProps, TemplateEditorSta
                                 variant="subtitle2"
                                 sx={{ flex: 1 }}
                             >
-                                {this.t('tpl_preview')}
+                                {TemplateEditor.t('tpl_preview')}
                             </Typography>
                             <FormControlLabel
                                 control={
@@ -691,7 +691,9 @@ class TemplateEditor extends ConfigGeneric<ConfigGenericProps, TemplateEditorSta
                                         onChange={e => this.setState({ prettyJson: e.target.checked })}
                                     />
                                 }
-                                label={<Typography variant="caption">{this.t('tpl_preview_json')}</Typography>}
+                                label={
+                                    <Typography variant="caption">{TemplateEditor.t('tpl_preview_json')}</Typography>
+                                }
                             />
                         </Box>
                         {this.renderPreview()}
@@ -712,29 +714,31 @@ class TemplateEditor extends ConfigGeneric<ConfigGenericProps, TemplateEditorSta
                 open
                 onClose={() => this.setState({ deleteDialog: false })}
             >
-                <DialogTitle>{this.t('tpl_delete_confirm').replace('%s', row.templateKey)}</DialogTitle>
+                <DialogTitle>{TemplateEditor.t('tpl_delete_confirm').replace('%s', row.templateKey)}</DialogTitle>
                 <DialogContent>
                     {usages.length > 0 ? (
                         <Alert severity="warning">
-                            {this.t('tpl_delete_used')}
+                            {TemplateEditor.t('tpl_delete_used')}
                             <ul style={{ margin: 0 }}>
                                 {usages.map((u, i) => (
-                                    <li key={i}>{this.usageLabel(u)}</li>
+                                    <li key={i}>{TemplateEditor.usageLabel(u)}</li>
                                 ))}
                             </ul>
                         </Alert>
                     ) : (
-                        <Typography>{this.t('tpl_delete_unused')}</Typography>
+                        <Typography>{TemplateEditor.t('tpl_delete_unused')}</Typography>
                     )}
                 </DialogContent>
                 <DialogActions>
-                    <Button onClick={() => this.setState({ deleteDialog: false })}>{this.t('tpl_cancel')}</Button>
+                    <Button onClick={() => this.setState({ deleteDialog: false })}>
+                        {TemplateEditor.t('tpl_cancel')}
+                    </Button>
                     <Button
                         color="error"
                         variant="contained"
                         onClick={() => this.deleteCurrent()}
                     >
-                        {this.t('tpl_delete')}
+                        {TemplateEditor.t('tpl_delete')}
                     </Button>
                 </DialogActions>
             </Dialog>
