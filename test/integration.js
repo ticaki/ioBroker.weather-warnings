@@ -2,6 +2,28 @@ const path=require("path");
 const { tests }=require("@iobroker/testing");
 const assert = require('assert');
 const wait=ms => new Promise(resolve => setTimeout(resolve,ms));
+
+/**
+ * Every object below the instance needs a folder, channel or device above it (issue #353).
+ * Returns the ids of the missing parent objects.
+ */
+async function getMissingParents(harness) {
+    const prefix = 'weather-warnings.0.';
+    const list = await harness.objects.getObjectListAsync({ startkey: prefix, endkey: `${prefix}\u9999` });
+    const ids = new Set(list.rows.map(row => row.id));
+    const missing = new Set();
+    for (const id of ids) {
+        const parts = id.split('.');
+        for (let i = 3; i < parts.length; i++) {
+            const parent = parts.slice(0, i).join('.');
+            if (!ids.has(parent)) {
+                missing.add(parent);
+            }
+        }
+    }
+    assert.ok(ids.size > 0, 'the adapter created no objects');
+    return [...missing].sort();
+}
 // Run tests
 tests.integration(path.join(__dirname,".."),{
     //            ~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -48,6 +70,11 @@ tests.integration(path.join(__dirname,".."),{
                     });
                 }).timeout(2000000);
             }))
+            it('Test: every object has its parent objects (online)', async () => {
+                // time for the first download; without warnings only warning_json is written
+                await wait(20000);
+                assert.deepStrictEqual(await getMissingParents(harness), []);
+            }).timeout(2000000);
             /*it('Test: Connection to server work',() => new Promise(async (resolve,reject) => {
 
                 // change the adapter config
@@ -106,6 +133,9 @@ tests.integration(path.join(__dirname,".."),{
                     }
                 });
             })).timeout(2000000);
+            it('Test: every object has its parent objects', async () => {
+                assert.deepStrictEqual(await getMissingParents(harness), []);
+            }).timeout(2000000);
             it('Test: Adapter works more than 2 Minute!',() => new Promise(async (resolve, reject) => {
                 // change the adapter config
                 await harness.startAdapterAndWait();

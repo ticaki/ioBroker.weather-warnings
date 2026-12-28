@@ -310,6 +310,11 @@ class BaseProvider extends import_library.BaseClass {
       }
       await this.setConnected(true);
       await this.library.writedp(
+        `${this.name}.warning`,
+        void 0,
+        definitionen.genericStateObjects.warningDevice
+      );
+      await this.library.writedp(
         `${this.name}.warning.warning_json`,
         JSON.stringify(result),
         definitionen.genericStateObjects.warnings_json
@@ -1169,6 +1174,8 @@ class ProviderController extends import_library.BaseClass {
   async init() {
     this.pushOn = !this.adapter.config.notPushAtStart;
     this.refreshTime = this.adapter.config.refreshTime * 6e4;
+    await this.library.writedp(`info`, void 0, definitionen.genericStateObjects.info._channel);
+    await this.library.writedp(this.name, void 0, definitionen.genericStateObjects.providerFolder);
     const typeStates = [];
     for (const a in messagesDef.genericWarntyp) {
       typeStates[parseInt(a)] = this.library.getTranslation(

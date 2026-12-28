@@ -166,6 +166,7 @@
     "genericStateObjects.messageStates._channel": "Вихідні форматовані повідомлення",
     "genericStateObjects.messageStates.message": "Вихідне форматоване повідомлення",
     "genericStateObjects.messageStates.messageJson": "Усі активні попередження в масиві.",
+    "genericStateObjects.providerFolder": "Постачальники попереджень",
     "genericStateObjects.state": "Без визначення",
     "genericStateObjects.warningDevice": "Попередження від сервера.",
     "genericStateObjects.warnings_json": "Останні отримані дані як json.",

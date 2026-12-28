@@ -166,6 +166,7 @@
     "genericStateObjects.messageStates._channel": "Исходящие сформированные сообщения",
     "genericStateObjects.messageStates.message": "Исходящее сформированное сообщение",
     "genericStateObjects.messageStates.messageJson": "Все активные предупреждения в массиве.",
+    "genericStateObjects.providerFolder": "Поставщики предупреждений",
     "genericStateObjects.state": "Нет определения",
     "genericStateObjects.warningDevice": "Предупреждения от сервера.",
     "genericStateObjects.warnings_json": "Последние полученные данные в формате JSON.",
