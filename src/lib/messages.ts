@@ -1171,7 +1171,6 @@ export class MessagesClass extends library.BaseClass {
                     }
                     return '';
                 }
-                break;
             case 'getEmoji':
                 {
                     if (
@@ -1182,7 +1181,6 @@ export class MessagesClass extends library.BaseClass {
                     }
                     return '';
                 }
-                break;
             case 'daytime': {
                 if (data === '' || data === undefined || data === null) {
                     return '';
@@ -1252,7 +1250,6 @@ export class MessagesClass extends library.BaseClass {
                 {
                     return this.adapter.providerController!.activeMessages;
                 }
-                break;
             default: {
                 const _exhaustiveCheck: never = cmd;
                 return _exhaustiveCheck;

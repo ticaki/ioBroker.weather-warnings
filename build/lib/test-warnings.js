@@ -571,13 +571,12 @@ function getTestData(service, _that) {
   return null;
 }
 function getPreviewSample(service) {
-  var _a;
   const data = JSON.parse(JSON.stringify(testData));
   const start = Math.floor((Date.now() + 2 * 36e5) / 6e4) * 6e4;
   const end = start + 6 * 36e5;
   switch (service) {
     case "dwdService": {
-      const p = (_a = data.dwdService.features[0]) == null ? void 0 : _a.properties;
+      const p = data.dwdService.features[0]?.properties;
       if (p) {
         p.ONSET = new Date(start).toJSON();
         p.EXPIRES = new Date(end).toJSON();

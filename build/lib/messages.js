@@ -1112,22 +1112,18 @@ class MessagesClass extends library.BaseClass {
         }
         return "";
       }
-      case "iconbase64":
-        {
-          if (MessageType.warnTypeIconsBase64[this.genericType] !== void 0 && typeof MessageType.warnTypeIconsBase64[this.genericType] === "string") {
-            return `${MessageType.warnTypeIconsBase64[this.genericType]}`;
-          }
-          return "";
+      case "iconbase64": {
+        if (MessageType.warnTypeIconsBase64[this.genericType] !== void 0 && typeof MessageType.warnTypeIconsBase64[this.genericType] === "string") {
+          return `${MessageType.warnTypeIconsBase64[this.genericType]}`;
         }
-        break;
-      case "getEmoji":
-        {
-          if (MessageType.genericWarntyp[this.genericType] !== void 0 && typeof MessageType.genericWarntyp[this.genericType].emoji === "string") {
-            return `${MessageType.genericWarntyp[this.genericType].emoji}`;
-          }
-          return "";
+        return "";
+      }
+      case "getEmoji": {
+        if (MessageType.genericWarntyp[this.genericType] !== void 0 && typeof MessageType.genericWarntyp[this.genericType].emoji === "string") {
+          return `${MessageType.genericWarntyp[this.genericType].emoji}`;
         }
-        break;
+        return "";
+      }
       case "daytime": {
         if (data === "" || data === void 0 || data === null) {
           return "";
@@ -1190,11 +1186,9 @@ class MessagesClass extends library.BaseClass {
         }
         return this.library.getTranslation(MessageType.color.textGeneric[bucket]);
       }
-      case "warningcount":
-        {
-          return this.adapter.providerController.activeMessages;
-        }
-        break;
+      case "warningcount": {
+        return this.adapter.providerController.activeMessages;
+      }
       default: {
         const _exhaustiveCheck = cmd;
         return _exhaustiveCheck;
