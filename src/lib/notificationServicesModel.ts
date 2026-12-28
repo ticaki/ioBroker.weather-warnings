@@ -32,7 +32,15 @@ export type ServiceType = (typeof SERVICE_TYPES)[number];
 
 /** Canonical keys of the message-template selectors. */
 export type MessageKey =
-    'new' | 'remove' | 'removeAll' | 'all' | 'manualAll' | 'removeManualAll' | 'title' | 'header' | 'footer';
+    | 'new'
+    | 'remove'
+    | 'removeAll'
+    | 'all'
+    | 'manualAll'
+    | 'removeManualAll'
+    | 'title'
+    | 'header'
+    | 'footer';
 
 /** Maps a canonical message key to its legacy flat-key suffix. */
 export const MESSAGE_SUFFIX: Record<MessageKey, string> = {
